@@ -74,6 +74,9 @@ const handleRequest = async <T>(promise: Promise<AxiosResponse<T>>): Promise<T> 
         const response = await promise;
         return response.data;
     } catch (error: any) {
+        if (axios.isCancel(error)) {
+            throw error;
+        }
         if (error.response) {
             throw new ApiError(error.response.status, error.response.data, error.response.data.message || "Une erreur est survenue.");
         }
@@ -215,7 +218,8 @@ export const confirmPasswordReset = async (data: {
 }
 
 // ===== Articles =====
-export const getArticles = () => handleRequest<Article[]>(api.get("articles/"));
+export const getArticles = (signal?: AbortSignal) =>
+    handleRequest<Article[]>(api.get("articles/", { signal }));
 
 export const getArticleBySlug = (slug: string) => handleRequest<Article>(api.get(`articles/${slug}/`));
 

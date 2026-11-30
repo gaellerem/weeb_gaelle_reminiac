@@ -15,26 +15,35 @@ export default function Blog() {
     const [articles, setArticles] = useState<Article[]>([])
     const [loading, setLoading] = useState<boolean>(true)
 
-    const withLoading = useCallback(async (fn: () => Promise<void>) => {
+    const withLoading = useCallback(async (fn: () => Promise<void>, signal: AbortSignal) => {
         setLoading(true)
         try {
             await fn()
         } finally {
-            setLoading(false)
+            if (!signal.aborted) {
+                setLoading(false)
+            }
         }
     }, [])
 
-    const refetchArticles = useCallback(() => withLoading(async () => {
+    const refetchArticles = useCallback((signal: AbortSignal) => withLoading(async () => {
         try {
-            const articles = await getArticles()
-            setArticles(articles)
+            const articles = await getArticles(signal)
+            if (!signal.aborted) {
+                setArticles(articles)
+            }
         } catch (error: any) {
-            toast.error(error.message)
+            if (!signal.aborted) {
+                toast.error(error.message)
+            }
         }
-    }), [withLoading])
+    }, signal), [withLoading])
 
     useEffect(() => {
-        refetchArticles()
+        const controller = new AbortController()
+        void refetchArticles(controller.signal)
+
+        return () => controller.abort()
     }, [refetchArticles])
 
     return (
