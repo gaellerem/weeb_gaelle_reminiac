@@ -18,7 +18,7 @@ export default function Login() {
 
     useEffect(() => {
         if (isAuthenticated) {
-            navigate("/")
+            navigate("/dashboard")
         }
     }, [isAuthenticated, navigate]);
 
@@ -30,14 +30,14 @@ export default function Login() {
         try {
             if (twoFactorToken) {
                 await verifyTwoFactorLogin(twoFactorToken, code);
-                navigate("/");
+                navigate("/dashboard");
             } else {
                 const challenge = await login({ email, password });
                 if (challenge) {
                     setTwoFactorToken(challenge.two_factor_token);
                     setPassword("");
                 } else {
-                    navigate("/");
+                    navigate("/dashboard");
                 }
             }
         } catch (error: any) {

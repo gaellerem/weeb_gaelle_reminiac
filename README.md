@@ -73,6 +73,12 @@ Exécuter les interactions des stories dans Chromium (Playwright) :
 npm run test:storybook
 ```
 
+Exécuter les tests de composants React avec React Testing Library :
+
+```bash
+npm test
+```
+
 Les stories sont placées à côté des pages ou composants qu'elles couvrent.
 
 ## Structure
