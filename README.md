@@ -40,7 +40,7 @@ Plateforme blog full-stack avec authentification JWT, gestion des articles et fo
 
 ## Prérequis
 
-- Node.js >= 18
+- Node.js >= 20.19
 - Le backend Django lancé sur `http://localhost:8000`
 
 ## Installation
@@ -58,6 +58,22 @@ npm run dev
 ```
 
 L'application est accessible sur `http://localhost:5173`.
+
+## Storybook et tests UI
+
+Lancer Storybook avec les stories du dashboard et les réponses API simulées :
+
+```bash
+npm run storybook
+```
+
+Exécuter les interactions des stories dans Chromium (Playwright) :
+
+```bash
+npm run test:storybook
+```
+
+Les stories sont placées à côté des pages ou composants qu'elles couvrent.
 
 ## Structure
 
