@@ -1,18 +1,20 @@
+import { lazy, Suspense } from "react"
 import { RouterProvider, createBrowserRouter } from "react-router-dom"
 import { AuthProvider } from "./contexts/AuthContext"
 import { ToastProvider } from "./components/ToastProvider"
-import Home from "./pages/Home"
-import Contact from "./pages/Contact"
-import Login from "./pages/Login"
-import Blog from "./pages/Blog"
-import Register from "./pages/Register"
-import BlogDetail from "./pages/BlogDetail"
 import PrivateRoute from "./components/PrivateRoute"
-import BlogForm from "./pages/BlogForm"
-import ForgotPassword from "./pages/ForgotPassword"
-import ResetPassword from "./pages/ResetPassword"
-import Dashboard from "./pages/Dashboard"
-import NotFound from "./pages/NotFound"
+
+const Home = lazy(() => import("./pages/Home"))
+const Contact = lazy(() => import("./pages/Contact"))
+const Login = lazy(() => import("./pages/Login"))
+const Blog = lazy(() => import("./pages/Blog"))
+const Register = lazy(() => import("./pages/Register"))
+const BlogDetail = lazy(() => import("./pages/BlogDetail"))
+const BlogForm = lazy(() => import("./pages/BlogForm"))
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"))
+const ResetPassword = lazy(() => import("./pages/ResetPassword"))
+const Dashboard = lazy(() => import("./pages/Dashboard"))
+const NotFound = lazy(() => import("./pages/NotFound"))
 
 // TODO forgot-password, reset-password, profile, 404
 const router = createBrowserRouter([
@@ -34,7 +36,13 @@ export default function App() {
     return (
         <AuthProvider>
             <ToastProvider>
-                <RouterProvider router={router} />
+                <Suspense fallback={
+                    <div className="flex min-h-screen items-center justify-center bg-primary text-white" role="status">
+                        Chargement de la page...
+                    </div>
+                }>
+                    <RouterProvider router={router} />
+                </Suspense>
             </ToastProvider>
         </AuthProvider>
     )
